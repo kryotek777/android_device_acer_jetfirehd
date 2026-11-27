@@ -1,0 +1,2 @@
+add_lunch_combo jetfirehd-eng
+add_lunch_combo jetfirehd-userdebug
