@@ -49,7 +49,7 @@ PRODUCT_PACKAGES += wpa_supplicant wpa_cli hostapd
 # ---- Blobs: generated, see tools/gen_vendor.py
 $(call inherit-product-if-exists, vendor/acer/jetfirehd/device-vendor.mk)
 # Uncomment after the core set boots:
-#$(call inherit-product-if-exists, vendor/acer/jetfirehd/device-vendor-extra.mk)
+$(call inherit-product-if-exists, vendor/acer/jetfirehd/device-vendor-extra.mk)
 
 PRODUCT_PROPERTY_OVERRIDES += \
     wifi.interface=wlan0 \
