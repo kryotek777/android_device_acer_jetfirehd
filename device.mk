@@ -48,6 +48,7 @@ PRODUCT_PACKAGES += wpa_supplicant wpa_cli hostapd
 
 PRODUCT_PACKAGES += audio.a2dp.default audio.usb.default audio.r_submix.default
 
+PRODUCT_PACKAGES += Launcher3
 # ---- Blobs: generated, see tools/gen_vendor.py
 $(call inherit-product-if-exists, vendor/acer/jetfirehd/device-vendor.mk)
 # Uncomment after the core set boots:
