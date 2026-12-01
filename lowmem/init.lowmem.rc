@@ -1,0 +1,5 @@
+# Add "import /init.lowmem.rc" near the top of init.mt8163.rc and copy this file to root/ (see README).
+# No seclabel on purpose: the stock one (u:r:enableswap:s0) does not exist in AOSP's sepolicy.
+service zram-setup /system/bin/sh /system/etc/zram.sh
+    class core
+    oneshot

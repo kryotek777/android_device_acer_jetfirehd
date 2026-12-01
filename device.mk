@@ -54,10 +54,12 @@ $(call inherit-product-if-exists, vendor/acer/jetfirehd/device-vendor.mk)
 # Uncomment after the core set boots:
 $(call inherit-product-if-exists, vendor/acer/jetfirehd/device-vendor-extra.mk)
 
+$(call inherit-product, device/acer/jetfirehd/lowmem/lowmem.mk)
+
 PRODUCT_PROPERTY_OVERRIDES += \
     wifi.interface=wlan0 \
     qemu.hw.mainkeys=0 \
-    dalvik.vm.heapgrowthlimit=128m \
+    dalvik.vm.heapgrowthlimit=96m \
     dalvik.vm.heapsize=256m \
     ro.sf.lcd_density=160 \
     persist.logd.density=160 \

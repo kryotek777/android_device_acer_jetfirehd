@@ -7,6 +7,7 @@ import init.aee.rc
 import init.fon.rc
 import init.volte.rc
 import init.mal.rc
+import init.lowmem.rc
 
 # init.modem.rc must be the LAST rc file because vold.post_fs_data_done is set in it
 import init.modem.rc
