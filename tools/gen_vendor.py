@@ -25,12 +25,21 @@ CORE_FORCE = re.compile(r"(6620_launcher|6620_wmt|wmt_loader|WMT_SOC|WIFI_RAM|RO
 # Not installed: AOSP builds its own once WPA_SUPPLICANT_VERSION is set; Wi-Fi Direct needs MTK's patched HAL.
 DROP = re.compile(r"/(android\.hardware\.wifi\.direct\.xml|bin/(wpa_supplicant|wpa_cli|hostapd|hostapd_cli)|lib(64)?/libwpa_client\.so)$")
 
+# No modem on this tablet (Wi-Fi only): none of the telephony/IMS/video-telephony stack can ever work.
+# The android.hardware.telephony.gsm permission is dropped too, so the framework stops reporting telephony.
+TELEPHONY = re.compile(r"(bin/(ccci_\w+|mtkrild\w*|gsm0710muxd\w*|muxreport|md_ctrl|md_minilog_util|pppd_dt|init\.gprs-pppd|"
+                       r"vtservice|atci_service|atcid|rild_dongle|emdlogger\w*|mdlogger|dualmdlogger|extmdlogger)"
+                       r"|lib(64)?/(mtk-ril\w*|librilmtk\w*|libmal_(imsmngr|rilproxy|simmngr|datamngr|mdmngr|nwmngr)|libimsma\w*|volte_imsm|libmtk_vt_\w+|libvt_\w+|"
+                       r"libem_modem_jni|libatciserv_jni)\.so"
+                       r"|etc/permissions/android\.hardware\.telephony\.gsm\.xml|etc/virtual-spn-conf-by-imsi\.xml)$")
+
 core, extra, skipped = [], [], []
 for line in open(src):
     m = re.match(r"PRODUCT_COPY_FILES \+= \$\(PROPRIETARY_ROOT\)/(\S+?):(/\S+)", line.strip())
     if not m: continue
     rel, dest = m.groups(); dest = dest.lstrip("/")
     if DROP.search("/" + dest): skipped.append(dest); continue
+    if TELEPHONY.search("/" + dest): skipped.append(dest); continue
     if AOSP_OWNED.search("/" + dest): skipped.append(dest); continue
     (extra if EXTRA.search(dest) and not CORE_FORCE.search(dest) else core).append((rel, dest))
 
